@@ -1,5 +1,6 @@
 import { IUser } from "./user.type.ts";
 import "multer";
+import "socket.io"
 
 type Id = {
     _id: string
@@ -14,6 +15,12 @@ declare global {
             { [fieldname: string]: Multer.File[] }
             | Multer.File[];
         }
+    }
+}
+
+declare module "socket.io" {
+    interface Socket {
+        user?: IUser
     }
 }
 

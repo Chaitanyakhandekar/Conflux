@@ -4,7 +4,7 @@ import { parse } from "cookie"
 /**
  * @description Util Function to parse Access and refresh tokens from raw cookie String
  * @param cookie : String
- * @returns accessToken and refreshToken inside object
+ * @returns accessToken and refreshToken inside 
  */
 export const extractAccessRefreshTokens = (cookie: string): ARTokensType => {
     let tokens = parse(cookie)
