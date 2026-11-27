@@ -1,7 +1,12 @@
 export type LoginServiceReturnType = {
     user: object,
     tokens: {
-        accessToken: string,
-        refreshToken: string
+        accessToken: String,
+        refreshToken: String
     }
+}
+
+export type ARTokensType = {
+    accessToken: string | null,
+    refreshToken: string | null
 }

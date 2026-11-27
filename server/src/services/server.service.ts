@@ -129,7 +129,7 @@ const getUserServersService = async (user: IUser, page: number = 2, limit: numbe
         }
     ])
 
-    console.log("Server : ", servers)
+    // console.log("Server : ", servers)
 
     if (!servers.length) {
         throw new ApiError(500, "Server Error While Fetching Servers", ERROR_CODES.INTERNAL_SERVER_ERROR)

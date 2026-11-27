@@ -79,7 +79,7 @@ function ChannelList() {
                         : "text-[#94A3B8] hover:bg-[rgba(255,255,255,0.03)] hover:text-white"
                         }
                         ${currentChannel?._id === channel?._id
-                          ? "bg-gray-500"
+                          ? "bg-gray-500 text-white"
                           : ""
                         }
                         `}

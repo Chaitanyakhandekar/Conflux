@@ -36,7 +36,7 @@ const userAuth = asyncHandler(async (req: Request, res: Response, next: NextFunc
 
     req.user = user
 
-    console.log('User Authenticated : ', user);
+    // console.log('User Authenticated : ', user);
 
 
     next();

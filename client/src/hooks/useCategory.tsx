@@ -14,7 +14,7 @@ export function useCategory() {
     const { categories, setCategories, setCurrentCategory, setCurrentChannel, currentChannel, currentCategory } = useServerStore()
 
     useEffect(() => {
-        console.log("Categories :: ", categories);
+        // console.log("Categories :: ", categories);
 
     }, [categories])
 
@@ -28,9 +28,9 @@ export function useCategory() {
                 let category = res.data[0]
                 setCurrentCategory(category);
                 setCurrentChannel(category?.channels[0])
-                toast.success(
-                    "Categories and Channels Fetched."
-                )
+                // toast.success(
+                //     "Categories and Channels Fetched."
+                // )
             }
 
         } catch (error: any) {

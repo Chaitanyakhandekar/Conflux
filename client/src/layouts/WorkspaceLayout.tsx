@@ -94,7 +94,7 @@ function WorkspaceLayout() {
   }, [])
 
   useEffect(() => {
-    console.log("Heyyyyyyyyyyyyyy servers :: ", selectedServer);
+    // console.log("Heyyyyyyyyyyyyyy servers :: ", selectedServer);
     getCategories(servers[0])
 
   }, [servers])

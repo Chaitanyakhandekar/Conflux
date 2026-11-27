@@ -6,6 +6,7 @@ import { setIO } from "./constants/socketInstance.ts"
 import { initializeSocketListeners } from "./listners/index.ts"
 import { socketEvents } from "../constants/socketEvents.ts"
 import { log } from "node:console"
+import { socketAuth } from "./middlewares/socket-auth.middleware.ts"
 
 /**
  * @description Function to initialize socket server
@@ -26,6 +27,8 @@ export const initializeSocket = () => {
     console.log("🔁 [Socket.IO] Real-time communication is active.");
 
     setIO(io);    // sets io so that we can access it globally
+
+    io.use(socketAuth);     // io is using middleware to check authenticity of request comming from socket client
 
     io.on(socketEvents.connection.CONNECT, (socket: Socket) => {
         console.log(`🟢 [Socket.IO] Client connected: ${socket.id}`);

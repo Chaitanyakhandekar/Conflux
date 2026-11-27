@@ -34,4 +34,9 @@ export const socketEvents = {
     notification: {
         NEW: "notification:new",
     },
+
+    user: {
+        JOINED: "user:joined",
+        LEFT: "user:left",
+    }
 } as const;
