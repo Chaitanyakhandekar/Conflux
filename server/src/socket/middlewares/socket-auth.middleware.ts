@@ -8,7 +8,7 @@ import { env } from "../../config/env.config.ts";
 import { User } from "../../models/user.model.ts";
 
 export const socketAuth = async (socket: Socket, next: (err?: Error) => void): Promise<any> => {
-    console.log('Socket Auth Data :: ', socket.handshake?.headers.cookie);
+    // console.log('Socket Auth Data :: ', socket.handshake?.headers.cookie);
 
     let cookie = socket.handshake?.headers.cookie
 
