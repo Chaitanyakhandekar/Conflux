@@ -7,6 +7,8 @@ import { initializeSocketListeners } from "./listners/index.ts"
 import { socketEvents } from "../constants/socketEvents.ts"
 import { log } from "node:console"
 import { socketAuth } from "./middlewares/socket-auth.middleware.ts"
+import { removeUserConnection } from "./services/online-presence.service.ts"
+import { socketMap } from "./constants/socketMap.ts"
 
 /**
  * @description Function to initialize socket server
@@ -34,6 +36,12 @@ export const initializeSocket = () => {
         console.log(`🟢 [Socket.IO] Client connected: ${socket.id}`);
 
         initializeSocketListeners(io, socket)
+    })
+
+    io.on(socketEvents.connection.DISCONNECT, (socket: Socket) => {
+        removeUserConnection(socket!.user!._id.toString(), socket.id)
+        console.log('SocketMap :: ', socketMap);
+
     })
 
 }
