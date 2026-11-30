@@ -23,6 +23,9 @@ import MemberProfilePopup from "../components/modals/MemberProfilePopup"
 import DMPopup from "../components/modals/DMPopup"
 import ContextMenu from "../components/modals/ContextMenu"
 import { useUI } from "../contexts/UIContext"
+import { useServer } from "../hooks/useServer"
+import type { IdealServerType } from "../types/server.type"
+import { useCategory } from "../hooks/useCategory"
 
 function WorkspaceLayout() {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false)
@@ -45,9 +48,30 @@ function WorkspaceLayout() {
     showDMPopup, setShowDMPopup,
     showContextServer, setShowContextServer,
     contextMenuPos,
-    showDMHub,
+    showDMHub, setShowDMHub,
     closeAll,
   } = useUI()
+
+  const {
+    getMyCreatedServers,
+    setSelectedServer,
+    selectedServer,
+    servers,
+  } = useServer()
+
+  const {
+    getServerCategories
+  } = useCategory()
+
+
+
+
+  const getCategories = async (server: IdealServerType) => {
+    setShowDMHub(false)
+    setSelectedServer(server)
+    await getServerCategories(server?._id)
+  }
+
 
   useEffect(() => {
     const handleGlobalContext = (e: MouseEvent) => {
@@ -64,6 +88,16 @@ function WorkspaceLayout() {
       document.removeEventListener("click", handleGlobalClick)
     }
   }, [showContextServer, setShowContextServer])
+
+  useEffect(() => {
+    getMyCreatedServers()
+  }, [])
+
+  useEffect(() => {
+    // console.log("Heyyyyyyyyyyyyyy servers :: ", selectedServer);
+    getCategories(servers[0])
+
+  }, [servers])
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -142,7 +176,7 @@ function WorkspaceLayout() {
       </div>
 
       <CreateChannelModal open={showCreateChannel} onClose={() => setShowCreateChannel(false)} />
-      
+
       <CreateCategoryModal open={showCreateCategory} onClose={() => setShowCreateCategory(false)} />
 
       <ProfileCard open={showProfileCard} onClose={() => setShowProfileCard(false)} />

@@ -5,6 +5,7 @@ export const initializeSocketListeners = () => {
 
     socket.on(socketEvents.connection.CONNECT, () => {
         console.log(`Socket ${socket.id} Connected to Socket Server.`);
+        socket.emit(`${socketEvents.user.JOINED}`, {})
     })
 
 }
