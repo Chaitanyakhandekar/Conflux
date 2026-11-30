@@ -6,6 +6,7 @@ import { JsonWebTokenError } from "jsonwebtoken";
 import jwt from "jsonwebtoken"
 import { env } from "../../config/env.config.ts";
 import { User } from "../../models/user.model.ts";
+import chalk from "chalk"
 
 export const socketAuth = async (socket: Socket, next: (err?: Error) => void): Promise<any> => {
     // console.log('Socket Auth Data :: ', socket.handshake?.headers.cookie);
@@ -25,7 +26,7 @@ export const socketAuth = async (socket: Socket, next: (err?: Error) => void): P
             env.JWT_ACCESS_SECRET
         )
     } catch (error: any) {
-        console.log('Error While decoding JWT token inside socket Auth :: ', error);
+        console.log(chalk.red(`[SOCKET AUTH]`), `Connection rejected : Missing access token`);
         return socket.disconnect()
     }
 
@@ -36,6 +37,7 @@ export const socketAuth = async (socket: Socket, next: (err?: Error) => void): P
     const user = await User.findById(decodeJWT?._id)
 
     if (!user) {
+
         return socket.disconnect()
     }
 
