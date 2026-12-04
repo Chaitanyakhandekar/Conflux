@@ -7,8 +7,7 @@ export const serverHandler = async (socket: Socket): Promise<void> => {
 
 
 
-
-
+    // TODO: first or selected server should also join room automatically after server restart
     socket.on(
         socketEvents.server.JOINED,
         async (serverId: string | ObjectId): Promise<void> => {

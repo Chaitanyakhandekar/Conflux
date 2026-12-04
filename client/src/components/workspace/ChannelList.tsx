@@ -4,6 +4,8 @@ import { channelSections } from "../../data/channels"
 import { useUI } from "../../contexts/UIContext"
 import { useServerStore } from "../../store/server-store."
 import type { CategoryType, ChannelType } from "../../types/server.type"
+import { socket } from "../../socket/constants/socketInstance"
+import { socketEvents } from "../../constants/socketEvents"
 
 function ChannelList() {
   const { setShowCreateChannel, setShowVoiceJoin, setShowDMPopup } = useUI()
@@ -18,6 +20,15 @@ function ChannelList() {
     console.log("Channel Changed-------------------------------------", currentChannel);
 
   }, [currentChannel])
+
+  const handleChannelClick = (channel: ChannelType): void => {
+    setCurrentChannel(channel)
+
+    socket.emit(socketEvents.channel.JOINED, channel._id)   // emited channel join event
+    console.log('CHANNEL JOIN : EVENT : EMITED -------------');
+
+
+  }
 
   return (
     <div className="flex-1 overflow-y-auto px-2 space-y-4">
@@ -69,7 +80,7 @@ function ChannelList() {
                     <div
                       key={channel._id}
                       onClick={() => {
-                        setCurrentChannel(channel)
+                        handleChannelClick(channel)
                         if (isVoice) setShowVoiceJoin(channel.name)
                         if (isDM) setShowDMPopup(channel.name)
 
