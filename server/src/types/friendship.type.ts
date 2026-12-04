@@ -11,3 +11,4 @@ export interface IFriendshipMethods {
 }
 
 export interface FriendshipModel extends Model<IFriendship, {}, IFriendshipMethods> { }
+

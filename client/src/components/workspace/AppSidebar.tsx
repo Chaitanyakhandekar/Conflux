@@ -2,11 +2,15 @@ import { Plus, Compass, MessageSquare } from "lucide-react"
 // import { servers } from "../../data/servers"
 import { useUI } from "../../contexts/UIContext"
 import { useServer } from "../../hooks/useServer"
-import type { IdealServerType } from "../../types/server.type"
+import type { IdealServerType, ServerType } from "../../types/server.type"
 import { useCategory } from "../../hooks/useCategory"
 import { useAuthStore } from "../../store/auth-store"
 import { useServerStore } from "../../store/server-store."
 import { useEffect } from "react"
+import { socket } from "../../socket/constants/socketInstance"
+import { socketEvents } from "../../constants/socketEvents"
+
+
 
 function AppSidebar() {
   const { setShowCreateServer, setShowProfileCard, setShowContextServer, setContextMenuPos, showDMHub, setShowDMHub } = useUI()
@@ -25,6 +29,9 @@ function AppSidebar() {
     setShowContextServer(serverId)
   }
 
+
+
+
   useEffect(() => {
 
   }, [categories])
@@ -33,6 +40,12 @@ function AppSidebar() {
     setShowDMHub(false)
     setSelectedServer(server)
     await getServerCategories(server._id)
+  }
+
+  const handleServerClick = async (server: IdealServerType): Promise<void> => {
+    console.log('Socket event emited----');
+    socket.emit(socketEvents.server.JOINED, { serverId: server._id.toString() })
+    await getCategories(server._id)
   }
 
   return (
@@ -58,7 +71,7 @@ function AppSidebar() {
         <button
           key={server._id}
           onContextMenu={(e) => handleContext(e, server._id)}
-          onClick={() => getCategories(server)}
+          onClick={() => handleServerClick(server)}
           title={server.name}
           className={`
         group relative flex-shrink-0

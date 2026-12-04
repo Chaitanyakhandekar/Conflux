@@ -16,6 +16,8 @@ export const socketEvents = {
         CREATED: "channel:created",
         UPDATED: "channel:updated",
         DELETED: "channel:deleted",
+        JOINED: "channel:joined",
+        LEFT: "channel:left"
     },
 
     message: {
