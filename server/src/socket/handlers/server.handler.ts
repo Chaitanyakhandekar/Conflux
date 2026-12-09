@@ -13,6 +13,8 @@ export const serverHandler = async (socket: Socket): Promise<void> => {
         async (serverId: string | ObjectId): Promise<void> => {
             socket.join(serverId.toString())
             console.log(chalk.magenta("[USER JOINED SERVER ROOM] : "), serverId);
+            console.log(chalk.gray('[SERVER JOINED ROOMS] : '), socket.rooms);
+
 
         })
 

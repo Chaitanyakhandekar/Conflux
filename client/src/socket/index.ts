@@ -8,4 +8,9 @@ export const initializeSocketListeners = () => {
         socket.emit(`${socketEvents.user.JOINED}`, {})
     })
 
+    socket.io.on('reconnect_attempt', (attempt: number) => {
+        console.log('Socket Attepmts for ', attempt, ' time for Reconnection.');
+
+    })
+
 }

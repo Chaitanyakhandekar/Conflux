@@ -36,16 +36,13 @@ function AppSidebar() {
 
   }, [categories])
 
-  const getCategories = async (server: IdealServerType) => {
-    setShowDMHub(false)
-    setSelectedServer(server)
-    await getServerCategories(server._id)
-  }
-
   const handleServerClick = async (server: IdealServerType): Promise<void> => {
     console.log('Socket event emited----');
     socket.emit(socketEvents.server.JOINED, { serverId: server._id.toString() })
-    await getCategories(server._id)
+    setShowDMHub(false)
+    setSelectedServer(server)
+    await getServerCategories(server._id)
+    console.log('Socket event emited---- SERVER');
   }
 
   return (
