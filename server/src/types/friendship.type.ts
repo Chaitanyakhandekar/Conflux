@@ -10,5 +10,10 @@ export interface IFriendshipMethods {
     getMyFriends(userId: string): Promise<[]>;
 }
 
+export type FrindReqType = {
+    requesterId: string | mongoose.Types.ObjectId,
+    recipientId: string | mongoose.Types.ObjectId
+}
+
 export interface FriendshipModel extends Model<IFriendship, {}, IFriendshipMethods> { }
 
