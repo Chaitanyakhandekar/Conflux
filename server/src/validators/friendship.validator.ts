@@ -4,7 +4,7 @@ import { ApiError } from "../types/error.type.ts"
 import { ERROR_CODES } from "../constants/error-codes.ts"
 
 
-const sendFriendRequestValidator = async (requestData: FrindReqType): Promise<void> => {
+const sendFriendRequestValidator = (requestData: FrindReqType): void => {
 
     const { requesterId, recipientId } = requestData;
 
