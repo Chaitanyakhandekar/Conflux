@@ -6,7 +6,7 @@ import { ERROR_CODES } from "../constants/error-codes.ts"
 
 const sendFriendRequestValidator = (requestData: FrindReqType): void => {
 
-    const { requesterId, recipientId } = requestData;
+    const { requesterId, recipientIdentifier } = requestData;
 
     if (!requesterId || requesterId && requesterId.toString().trim() === "") {
         throw new ApiError(
@@ -16,7 +16,7 @@ const sendFriendRequestValidator = (requestData: FrindReqType): void => {
         )
     }
 
-    if (!recipientId || recipientId && recipientId.toString().toString() === "") {
+    if (!recipientIdentifier || recipientIdentifier && recipientIdentifier.toString().toString() === "") {
         throw new ApiError(
             400,
             "RecipientId Missing",
@@ -27,17 +27,7 @@ const sendFriendRequestValidator = (requestData: FrindReqType): void => {
     if (!mongoose.isObjectIdOrHexString(requesterId)) {
         throw new ApiError(400, "Invalid Requester ID.", ERROR_CODES.BAD_REQUEST)
     }
-    if (!mongoose.isObjectIdOrHexString(recipientId)) {
-        throw new ApiError(400, "Invalid Recipient ID.", ERROR_CODES.BAD_REQUEST)
-    }
 
-    if (recipientId.toString().toLocaleLowerCase() === requesterId.toString().toLocaleLowerCase()) {
-        throw new ApiError(
-            400,
-            "You cannot send friend request to yourself.",
-            ERROR_CODES.BAD_REQUEST
-        )
-    }
 }
 
 export {

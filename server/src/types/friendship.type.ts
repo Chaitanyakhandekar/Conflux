@@ -12,7 +12,7 @@ export interface IFriendshipMethods {
 
 export type FrindReqType = {
     requesterId: string | mongoose.Types.ObjectId,
-    recipientId: string | mongoose.Types.ObjectId
+    recipientIdentifier: string
 }
 
 export interface FriendshipModel extends Model<IFriendship, {}, IFriendshipMethods> { }

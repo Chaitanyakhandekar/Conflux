@@ -3,16 +3,41 @@ import { Friendship } from "../models/friendship.model.ts";
 import { User } from "../models/user.model.ts";
 import { ApiError } from "../types/error.type";
 import { FrindReqType, IFriendship } from "../types/friendship.type.ts";
+import { IUser } from "../types/user.type.ts";
 
 const createFriendRequestService = async (requestData: FrindReqType): Promise<IFriendship> => {
 
-    const { requesterId, recipientId } = requestData;
+    const { requesterId, recipientIdentifier } = requestData;
+
+    const recipient = await User.exists({
+        $or: [
+            { email: recipientIdentifier },
+            { username: recipientIdentifier }
+        ]
+    })
+
+    if (!recipient) {
+        throw new ApiError(
+            404,
+            "Recipient With this ID not found.",
+            ERROR_CODES.NOT_FOUND
+        )
+    }
+
+    if (requesterId.toString().toLowerCase() === recipient._id.toString().toLowerCase()) {
+        throw new ApiError(
+            400,
+            "You cannot send friend request to yourself.",
+            ERROR_CODES.BAD_REQUEST
+        )
+    }
+
 
     const requestExists = await Friendship.exists({
         $or: [
-            { requesterId, recipientId },
+            { requesterId, recipientId: recipient._id },
             {
-                requesterId: recipientId,
+                requesterId: recipient._id,
                 recipientId: requesterId
             }
         ]
@@ -26,17 +51,11 @@ const createFriendRequestService = async (requestData: FrindReqType): Promise<IF
         )
     }
 
-    const isRecipientExists = await User.exists({ _id: recipientId })
 
-    if (!isRecipientExists) {
-        throw new ApiError(
-            404,
-            "Recipient With this ID not found.",
-            ERROR_CODES.NOT_FOUND
-        )
-    }
-
-    const newRequest = await Friendship.create(requestData);
+    const newRequest = await Friendship.create({
+        requesterId,
+        recipientId: recipient._id
+    });
 
     if (!newRequest) {
         throw new ApiError(
