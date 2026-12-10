@@ -5,6 +5,17 @@ import { ApiError } from "../types/error.type";
 import { FrindReqType, IFriendship } from "../types/friendship.type.ts";
 import { IUser } from "../types/user.type.ts";
 
+
+/**
+ * @description Resolves the recipient by email or username,
+ * prevents self-requests and duplicate friendships, and creates a friend request.
+ *
+ * @param {FrindReqType} requestData - Friend request details.
+ * @returns {Promise<IFriendship>} Newly created friend request.
+ * @throws {ApiError} If the recipient is not found, a self-request
+ * is attempted, or a friendship already exists.
+ */
+
 const createFriendRequestService = async (requestData: FrindReqType): Promise<IFriendship> => {
 
     const { requesterId, recipientIdentifier } = requestData;

@@ -4,6 +4,15 @@ import { ApiError } from "../types/error.type.ts"
 import { ERROR_CODES } from "../constants/error-codes.ts"
 
 
+/**
+ * @description Validates required friend request fields
+ * and the requester's MongoDB ObjectId.
+ *
+ * @param {FrindReqType} requestData - Friend request details.
+ * @returns {void}
+ * @throws {ApiError} If required fields are missing or the requester ID is invalid.
+ */
+
 const sendFriendRequestValidator = (requestData: FrindReqType): void => {
 
     const { requesterId, recipientIdentifier } = requestData;
@@ -16,7 +25,7 @@ const sendFriendRequestValidator = (requestData: FrindReqType): void => {
         )
     }
 
-    if (!recipientIdentifier || recipientIdentifier && recipientIdentifier.toString().toString() === "") {
+    if (!recipientIdentifier || recipientIdentifier && recipientIdentifier.toString().trim() === "") {
         throw new ApiError(
             400,
             "RecipientId Missing",

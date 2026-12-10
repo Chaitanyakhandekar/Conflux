@@ -3,16 +3,33 @@ import { asyncHandler } from "../utils/async-handler.ts";
 import { sendFriendRequestValidator } from "../validators/friendship.validator.ts";
 import { createFriendRequestService } from "../services/friendship.service.ts";
 import { ApiResponse } from "../types/error.type.ts";
+import { emitFriendRequest } from "../socket/emitters/friendship.emitter.ts";
 
-export const snedFriendRequestToUserController = asyncHandler(async (req: Request, res: Response): Promise<any> => {
+/**
+ * @description Validates and creates a friend request,
+ * then notifies the recipient via Socket.IO.
+ *
+ * @param {Request} req - Incoming friend request data.
+ * @param {Response} res - Express response object.
+ * @returns {Promise<Response>} Created friend request response.
+ */
+
+const snedFriendRequestToUserController = asyncHandler(async (req: Request, res: Response): Promise<any> => {
     const { requesterId, recipientId } = req.body;
-    sendFriendRequestValidator(req.body)    // validate 
-    const request = await createFriendRequestService(req.body)    // call create friend request service
-    // emit socket event to recipant user
 
-    return res     // return response to sender
+    sendFriendRequestValidator(req.body)    // validate
+
+    const request = await createFriendRequestService(req.body)     // create friend request service
+
+    emitFriendRequest(request.recipientId, request)     // emit friend request to recipient
+
+    return res
         .status(200)
         .json(
             new ApiResponse(200, "Friend Request Sent.", request)
         )
 })
+
+export {
+    snedFriendRequestToUserController
+}
