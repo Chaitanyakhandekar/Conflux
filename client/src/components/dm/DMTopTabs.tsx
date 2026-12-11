@@ -8,7 +8,7 @@ interface DMTopTabsProps {
 
 const tabs = [
   { id: "all", label: "All" },
-  { id: "requests", label: "Requests" },
+  { id: "requests", label: "Requests", badge: 1 },
   { id: "suggestions", label: "Suggestions", badge: 17 },
 ]
 
@@ -25,11 +25,10 @@ function DMTopTabs({ activeTab, onTabChange, onAddContact }: DMTopTabsProps) {
           <button
             key={tab.id}
             onClick={() => onTabChange(tab.id)}
-            className={`relative px-3 h-[32px] rounded-[6px] text-sm font-medium transition-all duration-200 ${
-              activeTab === tab.id
+            className={`relative px-3 h-[32px] rounded-[6px] text-sm font-medium transition-all duration-200 ${activeTab === tab.id
                 ? "bg-[rgba(139,125,255,0.14)] text-white"
                 : "text-[#94A3B8] hover:text-white hover:bg-[rgba(255,255,255,0.03)]"
-            }`}
+              }`}
           >
             {tab.label}
             {tab.badge && (
