@@ -86,7 +86,7 @@ const createFriendRequestService = async (requestData: FrindReqType): Promise<IF
  * @param userId 
  * @returns 
  */
-const getIncomingFriendRequestCount = async (userId: string): Promise<number> => {
+const getIncomingFriendRequestCountService = async (userId: string): Promise<number> => {
 
     return await Friendship.countDocuments({
         recipientId: userId
@@ -95,5 +95,5 @@ const getIncomingFriendRequestCount = async (userId: string): Promise<number> =>
 
 export {
     createFriendRequestService,
-    getIncomingFriendRequestCount
+    getIncomingFriendRequestCountService
 }
