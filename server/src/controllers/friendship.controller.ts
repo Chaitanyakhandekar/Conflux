@@ -1,0 +1,56 @@
+import { Request, Response } from "express";
+import { asyncHandler } from "../utils/async-handler.ts";
+import { sendFriendRequestValidator } from "../validators/friendship.validator.ts";
+import { createFriendRequestService, getIncomingFriendRequestCountService } from "../services/friendship.service.ts";
+import { ApiResponse } from "../types/error.type.ts";
+import { emitFriendRequest } from "../socket/emitters/friendship.emitter.ts";
+
+/**
+ * @description Validates and creates a friend request,
+ * then notifies the recipient via Socket.IO.
+ *
+ * @param {Request} req - Incoming friend request data.
+ * @param {Response} res - Express response object.
+ * @returns {Promise<Response>} Created friend request response.
+ */
+
+const snedFriendRequestToUserController = asyncHandler(async (req: Request, res: Response): Promise<any> => {
+    const { requesterId, recipientId } = req.body;
+
+    sendFriendRequestValidator(req.body)    // validate
+
+    const request = await createFriendRequestService(req.body)     // create friend request service
+
+    emitFriendRequest(request.recipientId, request)     // emit friend request to recipient
+
+    return res
+        .status(200)
+        .json(
+            new ApiResponse(200, "Friend Request Sent.", request)
+        )
+})
+
+
+/**
+ * @description Fetches Incoming Friend Requests Count
+ *
+ * @param {Request} req - Incoming friend request data.
+ * @param {Response} res - Express response object.
+ * @returns {Promise<Response>} Created friend request response.
+ */
+const getIncomingFriendRequestCountController = asyncHandler(async (req: Request, res: Response): Promise<any> => {
+    const count = await getIncomingFriendRequestCountService(req.user!._id.toString())
+
+    return res
+        .status(200)
+        .json(
+            new ApiResponse(200, "Incoming Request Count Fetched.", {
+                requestCount: count
+            })
+        )
+})
+
+export {
+    snedFriendRequestToUserController,
+    getIncomingFriendRequestCountController
+}

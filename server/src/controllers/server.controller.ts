@@ -8,6 +8,7 @@ import { env } from "../config/env.config.ts";
 import { createServerValidator } from "../validators/server.validator.ts";
 import { createServerService, deleteAllServersService, getUserServersService } from "../services/server.service.ts";
 import { ServerInfoType } from "../types/server.type.ts";
+import { getServerCategoriesService } from "../services/category.service.ts";
 
 const createServerController = asyncHandler(async (req: Request<{}, {}, ServerInfoType>, res: Response) => {
 

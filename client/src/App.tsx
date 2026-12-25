@@ -16,12 +16,14 @@ import ProfileSetupRestriction from "./routes/ProfileSetupRestriction"
 import { useServer } from "./hooks/useServer"
 import ServerSettings from "./pages/server/ServerSettings"
 import { socket } from "./socket/constants/socketInstance"
+import useFriendship from "./hooks/useFriendship"
 
 function App() {
   // socket.connect()
 
   const { authMe } = useAuth()
   const { getMyCreatedServers } = useServer()
+  const { getIncomingRequestCount } = useFriendship()
 
   const authMeP = async () => {
     await authMe()
@@ -31,6 +33,7 @@ function App() {
   useEffect(() => {
     authMeP()
     getMyCreatedServers()
+    getIncomingRequestCount()
   }, [])
 
   return (

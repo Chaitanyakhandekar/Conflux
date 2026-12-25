@@ -1,0 +1,99 @@
+import mongoose, { ObjectId } from "mongoose";
+import { ERROR_CODES } from "../constants/error-codes.ts";
+import { Friendship } from "../models/friendship.model.ts";
+import { User } from "../models/user.model.ts";
+import { ApiError } from "../types/error.type";
+import { FrindReqType, IFriendship } from "../types/friendship.type.ts";
+
+
+/**
+ * @description Resolves the recipient by email or username,
+ * prevents self-requests and duplicate friendships, and creates a friend request.
+ *
+ * @param {FrindReqType} requestData - Friend request details.
+ * @returns {Promise<IFriendship>} Newly created friend request.
+ * @throws {ApiError} If the recipient is not found, a self-request
+ * is attempted, or a friendship already exists.
+ */
+
+const createFriendRequestService = async (requestData: FrindReqType): Promise<IFriendship> => {
+
+    const { requesterId, recipientIdentifier } = requestData;
+
+    const recipient = await User.exists({
+        $or: [
+            { email: recipientIdentifier },
+            { username: recipientIdentifier }
+        ]
+    })
+
+    if (!recipient) {
+        throw new ApiError(
+            404,
+            "Recipient With this ID not found.",
+            ERROR_CODES.NOT_FOUND
+        )
+    }
+
+    if (requesterId.toString().toLowerCase() === recipient._id.toString().toLowerCase()) {
+        throw new ApiError(
+            400,
+            "You cannot send friend request to yourself.",
+            ERROR_CODES.BAD_REQUEST
+        )
+    }
+
+
+    const requestExists = await Friendship.exists({
+        $or: [
+            { requesterId, recipientId: recipient._id },
+            {
+                requesterId: recipient._id,
+                recipientId: requesterId
+            }
+        ]
+    });
+
+    if (requestExists) {
+        throw new ApiError(
+            400,
+            "Friend Request Already Sent.",
+            ERROR_CODES.ALREADY_EXISTS
+        )
+    }
+
+
+    const newRequest = await Friendship.create({
+        requesterId,
+        recipientId: recipient._id
+    });
+
+    if (!newRequest) {
+        throw new ApiError(
+            500,
+            "Error While Sending Friend Request.",
+            ERROR_CODES.CREATE_FAILED
+        )
+    }
+
+    return newRequest;
+
+}
+
+
+/**
+ * @description Service to Return Incoming Requests Count
+ * @param userId 
+ * @returns 
+ */
+const getIncomingFriendRequestCountService = async (userId: string): Promise<number> => {
+
+    return await Friendship.countDocuments({
+        recipientId: userId
+    });
+}
+
+export {
+    createFriendRequestService,
+    getIncomingFriendRequestCountService
+}

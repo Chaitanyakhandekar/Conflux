@@ -47,3 +47,20 @@ export type CategoryType = {
   updatedAt: string | Date
   _id: string
 }
+
+
+export type ServerStoreType = {
+  servers: IdealServerType[] | [],
+  selectedServer: IdealServerType | null,
+  categories: CategoryType[] | [],
+  currentChannel: ChannelType | null,
+  currentCategory: CategoryType | null
+
+  setCategories: (categories: CategoryType[]) => void,
+  setServers: (servers: IdealServerType[]) => void,
+  setSelectedServer: (server: IdealServerType) => void
+  addServer: (server: IdealServerType) => void
+  setCurrentChannel: (channel: ChannelType) => void
+  addChannel: (channel: ChannelType, categoryId: string) => void
+  setCurrentCategory: (category: CategoryType) => void
+}

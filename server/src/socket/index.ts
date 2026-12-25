@@ -40,3 +40,12 @@ export const initializeSocket = () => {
     })
 
 }
+
+
+
+
+
+// TODO: Implement centralized Socket.IO error handler.
+// TODO: Implement reusable socketAsyncHandler wrapper.
+// TODO: Introduce custom SocketError class.
+// TODO: Integrate structured logging using Pino.

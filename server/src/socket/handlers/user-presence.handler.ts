@@ -13,8 +13,14 @@ export const userPresenceHandler = async (socket: Socket): Promise<any> => {
 
         socket.join(socket.user?._id.toString())
         registerUserConnection(socket.user._id.toString(), socket.id)
-        console.log(`User ${socket.user._id} joined the Server.`);
-        console.log(`SocketMap :: `, socketMap);
+        // console.log(chalk.green(`User ${socket.user._id} joined the Server.`));
+        console.log(
+            chalk.green("[INFO]"),
+            chalk.cyan("[PRESENCE]"),
+            chalk.green("[SOCKET_CONNECTED]"),
+            `userId=${socket.user._id}`,
+            `socketId=${socket.id}`
+        );
     }
 
 
@@ -25,7 +31,9 @@ export const userPresenceHandler = async (socket: Socket): Promise<any> => {
         console.log('SocketMap :: ', socketMap);
     })
 
+    socket.on("user:online", async () => {
 
+    })
 
 
 } 

@@ -8,6 +8,11 @@ export const socket = io(
     {
         withCredentials: true,
         autoConnect: false,        // we decide when to connect socket to socket server/io
-        reconnection: true
+        reconnection: true,
+        reconnectionAttempts: Infinity,
+        reconnectionDelay: 1000,
+        reconnectionDelayMax: 10000,
+        randomizationFactor: 0.5,
+        timeout: 20000
     }
 )

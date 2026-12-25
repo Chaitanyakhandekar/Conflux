@@ -1,23 +1,8 @@
 import { create } from "zustand"
 import { devtools, persist } from "zustand/middleware"
 import type { User } from "../types/user.type";
-import type { CategoryType, ChannelType, IdealServerType } from "../types/server.type";
+import type { CategoryType, ChannelType, IdealServerType, ServerStoreType } from "../types/server.type";
 
-type ServerStoreType = {
-    servers: IdealServerType[] | [],
-    selectedServer: IdealServerType | null,
-    categories: CategoryType[] | [],
-    currentChannel: ChannelType | null,
-    currentCategory: CategoryType | null
-
-    setCategories: (categories: CategoryType[]) => void,
-    setServers: (servers: IdealServerType[]) => void,
-    setSelectedServer: (server: IdealServerType) => void
-    addServer: (server: IdealServerType) => void
-    setCurrentChannel: (channel: ChannelType) => void
-    addChannel: (channel: ChannelType, categoryId: string) => void
-    setCurrentCategory: (category: CategoryType) => void
-}
 
 
 export const useServerStore = create<ServerStoreType>()(

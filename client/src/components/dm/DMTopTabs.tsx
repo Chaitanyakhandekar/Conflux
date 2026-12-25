@@ -1,4 +1,5 @@
 import { MessageSquare, UserPlus } from "lucide-react"
+import { useFriendshipStore } from "../../store/friendship.store"
 
 interface DMTopTabsProps {
   activeTab: string
@@ -6,13 +7,17 @@ interface DMTopTabsProps {
   onAddContact: () => void
 }
 
-const tabs = [
-  { id: "all", label: "All" },
-  { id: "requests", label: "Requests" },
-  { id: "suggestions", label: "Suggestions", badge: 17 },
-]
+
+
 
 function DMTopTabs({ activeTab, onTabChange, onAddContact }: DMTopTabsProps) {
+
+  const totalRequests = useFriendshipStore(
+    state => state.totalRequests
+  );
+
+  console.log("[DMTopTabs] Rendered:", totalRequests);
+
   return (
     <div className="h-[56px] flex items-center justify-between px-6 border-b border-[rgba(255,255,255,0.06)] flex-shrink-0">
       <div className="flex items-center gap-3">
@@ -21,24 +26,51 @@ function DMTopTabs({ activeTab, onTabChange, onAddContact }: DMTopTabsProps) {
       </div>
 
       <div className="flex items-center gap-1">
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            onClick={() => onTabChange(tab.id)}
-            className={`relative px-3 h-[32px] rounded-[6px] text-sm font-medium transition-all duration-200 ${
-              activeTab === tab.id
-                ? "bg-[rgba(139,125,255,0.14)] text-white"
-                : "text-[#94A3B8] hover:text-white hover:bg-[rgba(255,255,255,0.03)]"
+        <button
+          key="all"
+          onClick={() => onTabChange("all")}
+          className={`relative px-3 h-[32px] rounded-[6px] text-sm font-medium transition-all duration-200 ${activeTab === "all"
+            ? "bg-[rgba(139,125,255,0.14)] text-white"
+            : "text-[#94A3B8] hover:text-white hover:bg-[rgba(255,255,255,0.03)]"
             }`}
-          >
-            {tab.label}
-            {tab.badge && (
-              <span className="ml-1.5 px-1.5 py-[1px] rounded-full bg-[#ED4245] text-[11px] font-semibold text-white">
-                {tab.badge}
-              </span>
-            )}
-          </button>
-        ))}
+        >
+          {"All"}
+
+          <span className="ml-1.5 px-1.5 py-[1px] rounded-full bg-[#ED4245] text-[11px] font-semibold text-white">
+            {0}
+          </span>
+
+        </button>
+        <button
+          key="requests"
+          onClick={() => onTabChange("requests")}
+          className={`relative px-3 h-[32px] rounded-[6px] text-sm font-medium transition-all duration-200 ${activeTab === "requests"
+            ? "bg-[rgba(139,125,255,0.14)] text-white"
+            : "text-[#94A3B8] hover:text-white hover:bg-[rgba(255,255,255,0.03)]"
+            }`}
+        >
+          {"Requests"}
+
+          <span className="ml-1.5 px-1.5 py-[1px] rounded-full bg-[#ED4245] text-[11px] font-semibold text-white">
+            {totalRequests || 0}
+          </span>
+
+        </button>
+        <button
+          key="suggestions"
+          onClick={() => onTabChange("suggestions")}
+          className={`relative px-3 h-[32px] rounded-[6px] text-sm font-medium transition-all duration-200 ${activeTab === "suggestions"
+            ? "bg-[rgba(139,125,255,0.14)] text-white"
+            : "text-[#94A3B8] hover:text-white hover:bg-[rgba(255,255,255,0.03)]"
+            }`}
+        >
+          {"Suggestions"}
+
+          <span className="ml-1.5 px-1.5 py-[1px] rounded-full bg-[#ED4245] text-[11px] font-semibold text-white">
+            {0}
+          </span>
+
+        </button>
       </div>
 
       <button
