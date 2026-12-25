@@ -1,9 +1,8 @@
 import { create } from "zustand";
 import type { FriendshipStoreType, FriendshipType } from "../types/friendship.type";
-import { devtools } from "zustand/middleware";
 
 
-export const friendshipStore = create<FriendshipStoreType>()(
+export const useFriendshipStore = create<FriendshipStoreType>()(
     (set) => ({
         requests: [],
         totalRequests: 0,

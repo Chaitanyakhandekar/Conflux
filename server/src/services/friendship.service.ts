@@ -1,9 +1,9 @@
+import mongoose, { ObjectId } from "mongoose";
 import { ERROR_CODES } from "../constants/error-codes.ts";
 import { Friendship } from "../models/friendship.model.ts";
 import { User } from "../models/user.model.ts";
 import { ApiError } from "../types/error.type";
 import { FrindReqType, IFriendship } from "../types/friendship.type.ts";
-import { IUser } from "../types/user.type.ts";
 
 
 /**
@@ -80,6 +80,20 @@ const createFriendRequestService = async (requestData: FrindReqType): Promise<IF
 
 }
 
+
+/**
+ * @description Service to Return Incoming Requests Count
+ * @param userId 
+ * @returns 
+ */
+const getIncomingFriendRequestCount = async (userId: string): Promise<number> => {
+
+    return await Friendship.countDocuments({
+        recipientId: userId
+    });
+}
+
 export {
-    createFriendRequestService
+    createFriendRequestService,
+    getIncomingFriendRequestCount
 }
