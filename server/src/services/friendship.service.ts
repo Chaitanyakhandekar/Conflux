@@ -103,7 +103,8 @@ const getIncomingFriendRequestsService = async (userId: string): Promise<FriendR
     const requests = await Friendship.aggregate([
         {
             $match: {
-                recipientId: new mongoose.Types.ObjectId(userId)
+                recipientId: new mongoose.Types.ObjectId(userId),
+                status: "PENDING"
             }
         },
         {
