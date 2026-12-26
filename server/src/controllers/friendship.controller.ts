@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import { asyncHandler } from "../utils/async-handler.ts";
-import { sendFriendRequestValidator } from "../validators/friendship.validator.ts";
-import { createFriendRequestService, getIncomingFriendRequestCountService } from "../services/friendship.service.ts";
+import { getIncomingFriendRequestsValidator, sendFriendRequestValidator } from "../validators/friendship.validator.ts";
+import { createFriendRequestService, getIncomingFriendRequestCountService, getIncomingFriendRequestsService } from "../services/friendship.service.ts";
 import { ApiResponse } from "../types/error.type.ts";
 import { emitFriendRequest } from "../socket/emitters/friendship.emitter.ts";
 
@@ -55,7 +55,24 @@ const getIncomingFriendRequestCountController = asyncHandler(async (req: Request
         )
 })
 
+/**
+ * @description Controller for Fetch Users Friend Requests
+ */
+const getIncomingFriendRequestsController = asyncHandler(async (req: Request, res: Response): Promise<any> => {
+
+    const user = await getIncomingFriendRequestsValidator(req.user!._id.toString());
+
+    const requests = await getIncomingFriendRequestsService(user!._id.toString());
+
+    return res
+        .status(200)
+        .json(
+            new ApiResponse(200, "Incoming Requests Fetched Successfully.", requests)
+        )
+})
+
 export {
     snedFriendRequestToUserController,
-    getIncomingFriendRequestCountController
+    getIncomingFriendRequestCountController,
+    getIncomingFriendRequestsController
 }

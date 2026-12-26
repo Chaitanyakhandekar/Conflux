@@ -2,6 +2,8 @@ import mongoose from "mongoose"
 import { FrindReqType } from "../types/friendship.type.ts"
 import { ApiError } from "../types/error.type.ts"
 import { ERROR_CODES } from "../constants/error-codes.ts"
+import { isUserExists } from "./document-existance-check.validator.ts"
+import { IUser } from "../types/user.type.ts"
 
 
 /**
@@ -39,6 +41,13 @@ const sendFriendRequestValidator = (requestData: FrindReqType): void => {
 
 }
 
+
+const getIncomingFriendRequestsValidator = async (userId: string): Promise<IUser | null> => {
+    const user = await isUserExists(userId);
+    return !user ? null : user;
+}
+
 export {
-    sendFriendRequestValidator
+    sendFriendRequestValidator,
+    getIncomingFriendRequestsValidator
 }
