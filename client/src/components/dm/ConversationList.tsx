@@ -9,7 +9,8 @@ const conversations = [
 
 function ConversationList() {
   return (
-    <div className="flex-1 overflow-y-auto">
+
+    <div className={`flex-1 overflow-y-auto`}>
       <div className="px-6 py-4">
         <span className="text-[13px] font-semibold text-white">All Conversations — {conversations.length}</span>
       </div>

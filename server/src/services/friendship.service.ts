@@ -3,7 +3,7 @@ import { ERROR_CODES } from "../constants/error-codes.ts";
 import { Friendship } from "../models/friendship.model.ts";
 import { User } from "../models/user.model.ts";
 import { ApiError } from "../types/error.type";
-import { FrindReqType, IFriendship } from "../types/friendship.type.ts";
+import { FriendRequestWithRequesterType, FrindReqType, IFriendship } from "../types/friendship.type.ts";
 
 
 /**
@@ -93,7 +93,46 @@ const getIncomingFriendRequestCountService = async (userId: string): Promise<num
     });
 }
 
+
+/**
+ * @description Service to get user's Friend Requests 
+ * @param userId 
+ * @returns 
+ */
+const getIncomingFriendRequestsService = async (userId: string): Promise<FriendRequestWithRequesterType[] | []> => {
+    const requests = await Friendship.aggregate([
+        {
+            $match: {
+                recipientId: new mongoose.Types.ObjectId(userId),
+                status: "PENDING"
+            }
+        },
+        {
+            $lookup: {
+                from: "users",
+                localField: "requesterId",
+                foreignField: "_id",
+                as: "requester",
+                pipeline: [
+                    {
+                        $project: {
+                            username: 1,
+                            fullName: 1,
+                            email: 1,
+                            displayName: 1,
+                            avatar: 1
+                        }
+                    }
+                ]
+            }
+        }
+    ])
+
+    return !requests.length ? [] : requests;
+}
+
 export {
     createFriendRequestService,
-    getIncomingFriendRequestCountService
+    getIncomingFriendRequestCountService,
+    getIncomingFriendRequestsService
 }

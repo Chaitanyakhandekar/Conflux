@@ -17,6 +17,7 @@ import { useServer } from "./hooks/useServer"
 import ServerSettings from "./pages/server/ServerSettings"
 import { socket } from "./socket/constants/socketInstance"
 import useFriendship from "./hooks/useFriendship"
+import DmPage from "./pages/user/DmPage"
 
 function App() {
   // socket.connect()
@@ -59,6 +60,7 @@ function App() {
 
           <Route path="/" element={<ProfileSetupRestriction><Workspace /></ProfileSetupRestriction>} />
           <Route path="/server/setting" element={<ProfileSetupRestriction><ServerSettings /></ProfileSetupRestriction>} />
+          <Route path="/dm" element={<ProfileSetupRestriction><DmPage /></ProfileSetupRestriction>} />
           <Route path="/register" element={<ProtectedRouteReverese><Register /></ProtectedRouteReverese>} />
           <Route path="/login" element={<ProtectedRouteReverese><Login /></ProtectedRouteReverese>} />
           <Route path="/verify-otp" element={<ProtectedRouteReverese><VerifyOtp /></ProtectedRouteReverese>} />

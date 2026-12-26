@@ -15,5 +15,20 @@ export type FrindReqType = {
     recipientIdentifier: string
 }
 
+export type FriendRequestWithRequesterType = {
+    requesterId: string | mongoose.Types.ObjectId,
+    recipientIdentifier: string,
+    requester: {
+        username: string,
+        fullName: string,
+        email: string,
+        displayName: string,
+        avatar: {
+            secure_url: string,
+            public_id: string
+        }
+    }
+}
+
 export interface FriendshipModel extends Model<IFriendship, {}, IFriendshipMethods> { }
 

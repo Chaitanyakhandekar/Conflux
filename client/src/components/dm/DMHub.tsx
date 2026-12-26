@@ -3,6 +3,7 @@ import DMTopTabs from "./DMTopTabs"
 import ConversationSearch from "./ConversationSearch"
 import ConversationList from "./ConversationList"
 import AddContactModal from "./AddContactModal"
+import RequestsList from "./RequestsList"
 
 function DMHub() {
   const [activeTab, setActiveTab] = useState("all")
@@ -17,7 +18,8 @@ function DMHub() {
         onAddContact={() => setShowAddContact(true)}
       />
       <ConversationSearch value={search} onChange={setSearch} />
-      <ConversationList />
+      {activeTab === "all" && <ConversationList />}
+      {activeTab === "requests" && <RequestsList />}
       <AddContactModal open={showAddContact} onClose={() => setShowAddContact(false)} />
     </main>
   )

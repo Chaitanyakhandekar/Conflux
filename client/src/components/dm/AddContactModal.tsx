@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { X } from "lucide-react"
 import Modal from "../ui/Modal"
+import useFriendship from "../../hooks/useFriendship"
 
 interface AddContactModalProps {
   open: boolean
@@ -9,8 +10,10 @@ interface AddContactModalProps {
 
 function AddContactModal({ open, onClose }: AddContactModalProps) {
   const [email, setEmail] = useState("")
+  const { sendFriendRequest } = useFriendship();
 
   const handleSend = () => {
+    sendFriendRequest(email)
     setEmail("")
     onClose()
   }
