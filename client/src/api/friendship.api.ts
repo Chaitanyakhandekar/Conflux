@@ -9,6 +9,15 @@ class FriendshipApi {
         this.baseUrl = env.VITE_ENV === "production" ? env.VITE_SERVER_URL_PRODUCTION : env.VITE_SERVER_URL_LOCAL;
     }
 
+    sendFriendRequest = async (recipientIdentifier: string): Promise<any> => {
+        try {
+            const response = await axios.post(`${this.baseUrl}/friendships/request`)
+        } catch (error) {
+            console.log('Send Friend Request :: Error :: ', error);
+
+        }
+    }
+
     getIncomingRequestCount = async (): Promise<number> => {
         try {
             const response = await axios.get(

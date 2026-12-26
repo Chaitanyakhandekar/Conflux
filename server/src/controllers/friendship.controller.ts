@@ -15,11 +15,16 @@ import { emitFriendRequest } from "../socket/emitters/friendship.emitter.ts";
  */
 
 const snedFriendRequestToUserController = asyncHandler(async (req: Request, res: Response): Promise<any> => {
-    const { requesterId, recipientId } = req.body;
+    const { recipientIdentifier } = req.body;
 
-    sendFriendRequestValidator(req.body)    // validate
+    const requestData = {
+        requesterId: req.user!._id,
+        recipientIdentifier
+    };
 
-    const request = await createFriendRequestService(req.body)     // create friend request service
+    sendFriendRequestValidator(requestData)    // validate
+
+    const request = await createFriendRequestService(requestData)     // create friend request service
 
     emitFriendRequest(request.recipientId, request)     // emit friend request to recipient
 
