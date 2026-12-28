@@ -113,7 +113,9 @@ const getIncomingFriendRequestsService = async (userId: string): Promise<FriendR
                 localField: "requesterId",
                 foreignField: "_id",
                 as: "requester",
+
                 pipeline: [
+
                     {
                         $project: {
                             username: 1,
@@ -122,9 +124,13 @@ const getIncomingFriendRequestsService = async (userId: string): Promise<FriendR
                             displayName: 1,
                             avatar: 1
                         }
-                    }
+                    },
+
                 ]
             }
+        },
+        {
+            $unwind: "$requester"
         }
     ])
 

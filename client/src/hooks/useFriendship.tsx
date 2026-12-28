@@ -5,7 +5,7 @@ import toast from 'react-hot-toast';
 
 function useFriendship() {
 
-    const { updateReqCount } = useFriendshipStore()
+    const { updateReqCount, setRequests } = useFriendshipStore()
 
     const getIncomingRequestCount = async (): Promise<void> => {
 
@@ -24,9 +24,17 @@ function useFriendship() {
 
     }
 
+    const getIncomingFriendRequests = async (): Promise<void> => {
+        const response = await friendshipApi.getIncomingRequests();
+        if (response.success) {
+            setRequests(response.data);
+        }
+    }
+
     return {
         getIncomingRequestCount,
-        sendFriendRequest
+        sendFriendRequest,
+        getIncomingFriendRequests
     }
 }
 
