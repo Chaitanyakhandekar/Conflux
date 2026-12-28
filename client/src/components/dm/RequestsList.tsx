@@ -1,7 +1,10 @@
 import React from 'react'
 import RequestItem from './RequestItem'
+import { useFriendshipStore } from '../../store/friendship.store'
 
 function RequestsList() {
+
+    const { requests } = useFriendshipStore();
 
     const handleAcceptRequest = () => {
 
@@ -18,15 +21,19 @@ function RequestsList() {
                 <span className="text-[13px] font-semibold text-white">All Conversations — { }</span>
             </div>
 
-            <RequestItem
-                requestId="6a3a4b557eeb1290475bc4ba"
-                name="Chaitanya Khandekar"
-                username="byte_builder"
-                initials="CK"
-                time="2h ago"
-                onAccept={handleAcceptRequest}
-                onReject={handleRejectRequest}
-            />
+            {
+                requests.map((req) => (
+                    <RequestItem
+                        requestId={req._id}
+                        name={req.requester.username}
+                        username={req.requester.username}
+                        initials="CH"
+                        time="2h ago"
+                        onAccept={handleAcceptRequest}
+                        onReject={handleRejectRequest}
+                    />
+                ))
+            }
 
         </div>
     )

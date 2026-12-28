@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { FriendshipStoreType, FriendshipType } from "../types/friendship.type";
+import type { FriendRequestWithRequesterType, FriendshipStoreType, FriendshipType } from "../types/friendship.type";
 
 
 export const useFriendshipStore = create<FriendshipStoreType>()(
@@ -7,7 +7,7 @@ export const useFriendshipStore = create<FriendshipStoreType>()(
         requests: [],
         totalRequests: 0,
 
-        setRequests: (reqs: FriendshipType[]) => {
+        setRequests: (reqs: FriendRequestWithRequesterType[]) => {
             set({
                 requests: reqs
             })

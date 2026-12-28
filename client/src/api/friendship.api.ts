@@ -1,5 +1,6 @@
 import axios from "axios";
 import { env } from "../config/env.config";
+import type { FriendRequestWithRequesterType } from "../types/friendship.type";
 
 class FriendshipApi {
 
@@ -9,6 +10,12 @@ class FriendshipApi {
         this.baseUrl = `${env.VITE_ENV === "production" ? env.VITE_SERVER_URL_PRODUCTION : env.VITE_SERVER_URL_LOCAL}/api/v1`;
     }
 
+    /**
+     * @description Api function for sending friend request
+     * @param recipientIdentifier 
+     * @method POST
+     * @returns 
+     */
     sendFriendRequest = async (recipientIdentifier: string): Promise<any> => {
         try {
             const response = await axios.post(
@@ -36,6 +43,12 @@ class FriendshipApi {
         }
     }
 
+
+    /**
+     * @description Api function for fetching Incoming requests count
+     * @method GET
+     * @returns reuests count (number) 
+     */
     getIncomingRequestCount = async (): Promise<number> => {
         try {
             const response = await axios.get(
@@ -50,6 +63,38 @@ class FriendshipApi {
             return response.data.data.requestCount;
         } catch (error) {
             return 0;
+        }
+    }
+
+
+    /**
+     * @description Api function for fetching incoming friend requests to user
+     * @method GET
+     * @returns array of requests (FriendRequestWithRequesterTypw)
+     */
+    getIncomingRequests = async (): Promise<{ success: boolean, data: FriendRequestWithRequesterType[] | [], error?: any }> => {
+        try {
+            const response = await axios.get(
+                `${this.baseUrl}/friendships/incoming`,
+                {
+                    withCredentials: true
+                }
+            )
+
+            console.log('Get Incoming Requests :: Response :: ', response.data);
+
+
+            return {
+                success: true,
+                data: response.data.data
+            }
+        } catch (error) {
+            console.log('Get Incoming Requests :: Error :: ', error);
+            return {
+                success: false,
+                data: [],
+                error
+            }
         }
     }
 }

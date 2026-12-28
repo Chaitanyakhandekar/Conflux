@@ -24,7 +24,7 @@ function App() {
 
   const { authMe } = useAuth()
   const { getMyCreatedServers } = useServer()
-  const { getIncomingRequestCount } = useFriendship()
+  const { getIncomingRequestCount, getIncomingFriendRequests } = useFriendship()
 
   const authMeP = async () => {
     await authMe()
@@ -35,6 +35,7 @@ function App() {
     authMeP()
     getMyCreatedServers()
     getIncomingRequestCount()
+    getIncomingFriendRequests()
   }, [])
 
   return (
