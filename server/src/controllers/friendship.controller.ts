@@ -38,7 +38,7 @@ const snedFriendRequestToUserController = asyncHandler(async (req: Request, res:
 
 /**
  * @description Fetches Incoming Friend Requests Count
- *
+ * @method GET
  * @param {Request} req - Incoming friend request data.
  * @param {Response} res - Express response object.
  * @returns {Promise<Response>} Created friend request response.
@@ -57,6 +57,7 @@ const getIncomingFriendRequestCountController = asyncHandler(async (req: Request
 
 /**
  * @description Controller for Fetch Users Friend Requests
+ * @method GET
  */
 const getIncomingFriendRequestsController = asyncHandler(async (req: Request, res: Response): Promise<any> => {
 
@@ -69,6 +70,11 @@ const getIncomingFriendRequestsController = asyncHandler(async (req: Request, re
         .json(
             new ApiResponse(200, "Incoming Requests Fetched Successfully.", requests)
         )
+})
+
+
+const acceptFriendRequestController = asyncHandler(async (req: Request, res: Response): Promise<void> => {
+
 })
 
 export {

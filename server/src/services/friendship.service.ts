@@ -142,7 +142,7 @@ const getIncomingFriendRequestsService = async (userId: string): Promise<FriendR
  * @description Service for accepting friend request
  * @param requestId 
  */
-const acceptFriendRequest = async (requestId: string, recipientId: string): Promise<IFriendship | {}> => {
+const acceptFriendRequestService = async (requestId: string, recipientId: string): Promise<IFriendship | {}> => {
 
     const session = await mongoose.startSession();
     let request: IFriendship | null = null
@@ -205,13 +205,13 @@ const acceptFriendRequest = async (requestId: string, recipientId: string): Prom
  * @description Service for rejecting friend request
  * @param requestId 
  */
-const rejectFriendRequest = async (requestId: string): Promise<void> => { }
+const rejectFriendRequestService = async (requestId: string): Promise<void> => { }
 
 
 export {
     createFriendRequestService,
     getIncomingFriendRequestCountService,
     getIncomingFriendRequestsService,
-    acceptFriendRequest,
-    rejectFriendRequest
+    acceptFriendRequestService,
+    rejectFriendRequestService
 }
