@@ -4,6 +4,7 @@ import { Friendship } from "../models/friendship.model.ts";
 import { User } from "../models/user.model.ts";
 import { ApiError } from "../types/error.type";
 import { FriendRequestWithRequesterType, FrindReqType, IFriendship } from "../types/friendship.type.ts";
+import { Friends } from "../models/friends.model.ts";
 
 
 /**
@@ -137,8 +138,80 @@ const getIncomingFriendRequestsService = async (userId: string): Promise<FriendR
     return !requests.length ? [] : requests;
 }
 
+/**
+ * @description Service for accepting friend request
+ * @param requestId 
+ */
+const acceptFriendRequest = async (requestId: string, recipientId: string): Promise<IFriendship | {}> => {
+
+    const session = await mongoose.startSession();
+    let request: IFriendship | null = null
+    let friends
+
+    try {
+
+        await session.withTransaction(async () => {
+
+            request = await Friendship.findOneAndUpdate(          // First Operation of Transaction - Find and Update Request as Accepted
+                {
+                    _id: requestId,
+                    recipientId: recipientId,
+                    status: "PENDING"
+                },
+                {
+                    $set: {
+                        status: "ACCEPTED"
+                    }
+                },
+                {
+                    new: true,
+                    session
+                }
+            )
+
+            if (!request) {
+
+                throw new ApiError(404, "Request Might Already Resolved.", ERROR_CODES.NOT_FOUND);
+            }
+
+            const [user1, user2] = [                // Normalizing User IDS
+                request.requesterId.toString(),
+                request.recipientId.toString()
+            ].sort();
+
+            friends = await Friends.create(       // Second Transaction - Create Friends 
+                [
+                    {
+                        user1,
+                        user2
+                    }
+                ],
+                { session }
+            )
+
+            return request;
+
+        });
+    }
+    finally {
+        await session.endSession()
+    }
+
+    return !request ? {} : request;
+}
+
+
+/**
+ * @description Service for rejecting friend request
+ * @param requestId 
+ */
+const rejectFriendRequest = async (requestId: string): Promise<void> => { }
+
+
 export {
     createFriendRequestService,
     getIncomingFriendRequestCountService,
-    getIncomingFriendRequestsService
+    getIncomingFriendRequestsService,
+    acceptFriendRequest,
+    rejectFriendRequest
 }
