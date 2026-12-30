@@ -21,7 +21,14 @@ const friendshipListner = async (socket: Socket): Promise<void> => {
         console.log('FriendShip Count Incremented');
     })
 
+
+    socket.on(socketEvents.friendship.REQUEST_ACCEPTED, (friendship: any): void => {
+        console.log(`${friendship.recipientId.username} has Accepted your Friend Request ::  `, friendship);
+
+    })
+
 }
+
 
 export {
     friendshipListner

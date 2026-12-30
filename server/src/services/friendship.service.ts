@@ -3,8 +3,9 @@ import { ERROR_CODES } from "../constants/error-codes.ts";
 import { Friendship } from "../models/friendship.model.ts";
 import { User } from "../models/user.model.ts";
 import { ApiError } from "../types/error.type";
-import { FriendRequestWithRequesterType, FrindReqType, IFriendship } from "../types/friendship.type.ts";
+import { FriendRequestWithRecipientType, FriendRequestWithRequesterType, FrindReqType, IFriendship } from "../types/friendship.type.ts";
 import { Friends } from "../models/friends.model.ts";
+import { log } from "node:console";
 
 
 /**
@@ -90,7 +91,8 @@ const createFriendRequestService = async (requestData: FrindReqType): Promise<IF
 const getIncomingFriendRequestCountService = async (userId: string): Promise<number> => {
 
     return await Friendship.countDocuments({
-        recipientId: userId
+        recipientId: userId,
+        status: "PENDING"
     });
 }
 
@@ -142,10 +144,10 @@ const getIncomingFriendRequestsService = async (userId: string): Promise<FriendR
  * @description Service for accepting friend request
  * @param requestId 
  */
-const acceptFriendRequestService = async (requestId: string, recipientId: string): Promise<IFriendship | {}> => {
+const acceptFriendRequestService = async (requestId: string, recipientId: string): Promise<FriendRequestWithRecipientType | null> => {
 
     const session = await mongoose.startSession();
-    let request: IFriendship | null = null
+    let request = null
     let friends
 
     try {
@@ -164,10 +166,19 @@ const acceptFriendRequestService = async (requestId: string, recipientId: string
                     }
                 },
                 {
-                    new: true,
+                    returnDocument: "after",
                     session
                 }
-            )
+            ).populate({
+                path: "recipientId",
+                select: "username fullName email displayName avatar",
+                options: { session }
+            })
+
+            console.log('Request :: ', request);
+
+
+
 
             if (!request) {
 
@@ -175,8 +186,8 @@ const acceptFriendRequestService = async (requestId: string, recipientId: string
             }
 
             const [user1, user2] = [                // Normalizing User IDS
-                request.requesterId.toString(),
-                request.recipientId.toString()
+                request?.requesterId.toString(),
+                request?.recipientId?._id.toString()
             ].sort();
 
             friends = await Friends.create(       // Second Transaction - Create Friends 
@@ -197,7 +208,7 @@ const acceptFriendRequestService = async (requestId: string, recipientId: string
         await session.endSession()
     }
 
-    return !request ? {} : request;
+    return request;
 }
 
 
