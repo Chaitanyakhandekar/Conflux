@@ -30,7 +30,7 @@ class FriendshipApi {
 
             return {
                 success: true,
-                data: response.data.data
+                data: response.data
             }
 
         } catch (error) {
@@ -90,6 +90,33 @@ class FriendshipApi {
             }
         } catch (error) {
             console.log('Get Incoming Requests :: Error :: ', error);
+            return {
+                success: false,
+                data: [],
+                error
+            }
+        }
+    }
+
+    acceptFriendRequest = async (requestId: string): Promise<any> => {
+        try {
+            const response = await axios.post(
+                `${this.baseUrl}/friendships/accept`,
+                { requestId },
+                {
+                    withCredentials: true
+                }
+            )
+
+            console.log('Accept Friend Request :: Response :: ', response.data);
+
+
+            return {
+                success: true,
+                data: response.data.data
+            }
+        } catch (error) {
+            console.log('Accept Friend Request :: Error :: ', error);
             return {
                 success: false,
                 data: [],

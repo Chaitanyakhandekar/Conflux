@@ -1,16 +1,18 @@
 import React from 'react'
 import RequestItem from './RequestItem'
 import { useFriendshipStore } from '../../store/friendship.store'
+import useFriendship from '../../hooks/useFriendship';
 
 function RequestsList() {
 
     const { requests } = useFriendshipStore();
+    const { acceptFriendRequest } = useFriendship();
 
-    const handleAcceptRequest = () => {
-
+    const handleAcceptRequest = async (requestId: string) => {
+        await acceptFriendRequest(requestId)
     }
 
-    const handleRejectRequest = () => {
+    const handleRejectRequest = (requestId: string) => {
 
     }
 
