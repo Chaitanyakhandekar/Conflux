@@ -18,4 +18,14 @@ export interface INotificationMethods {
     markRead(): Promise<void>;
 }
 
+export enum NotificationType {
+    FRIEND_REQUEST = "FRIEND_REQUEST",
+    FRIEND_REQUEST_ACCEPTED = "FRIEND_REQUEST_ACCEPTED",
+    SERVER_INVITATION = "SERVER_INVITATION",
+    SERVER_JOINED = "SERVER_JOINED",
+    MESSAGE = "MESSAGE",
+    MENTION = "MENTION",
+    NOTITY = "NOTIFY"
+}
+
 export interface NotificationModel extends Model<INotification, {}, INotificationMethods> { }

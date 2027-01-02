@@ -57,14 +57,14 @@ function DMTopTabs({ activeTab, onTabChange, onAddContact }: DMTopTabsProps) {
 
         </button>
         <button
-          key="suggestions"
-          onClick={() => onTabChange("suggestions")}
-          className={`relative px-3 h-[32px] rounded-[6px] text-sm font-medium transition-all duration-200 ${activeTab === "suggestions"
+          key="notifications"
+          onClick={() => onTabChange("notifications")}
+          className={`relative px-3 h-[32px] rounded-[6px] text-sm font-medium transition-all duration-200 ${activeTab === "notifications"
             ? "bg-[rgba(139,125,255,0.14)] text-white"
             : "text-[#94A3B8] hover:text-white hover:bg-[rgba(255,255,255,0.03)]"
             }`}
         >
-          {"Suggestions"}
+          {"Notifications"}
 
           <span className="ml-1.5 px-1.5 py-[1px] rounded-full bg-[#ED4245] text-[11px] font-semibold text-white">
             {0}
