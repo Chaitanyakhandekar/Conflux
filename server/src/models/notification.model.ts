@@ -48,6 +48,8 @@ const notificationSchema =
             default: false
         },
 
+        redirectUrl: String,
+
         readAt: {
             type: Date
         },

@@ -7,6 +7,7 @@ export interface INotification extends Document {
     entityId?: mongoose.Types.ObjectId;
     entityType?: string;
     requestId?: mongoose.Types.ObjectId;
+    redirectUrl?: string,
     title?: string;
     content?: string;
     isRead: boolean;

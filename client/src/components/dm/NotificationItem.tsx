@@ -22,6 +22,7 @@ export interface NotificationType {
         };
     };
     entityId?: string;
+    // redirectUrl: string;
     entityType?: string;
     title?: string;
     content?: string;

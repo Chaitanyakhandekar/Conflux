@@ -13,6 +13,7 @@ export interface NotificationType {
     };
     entityId?: string;
     entityType?: string;
+    redirectUrl?: string;
     title?: string;
     content?: string;
     isRead: boolean;
