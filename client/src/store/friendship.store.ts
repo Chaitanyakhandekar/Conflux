@@ -13,6 +13,12 @@ export const useFriendshipStore = create<FriendshipStoreType>()(
             })
         },
 
+        removeRequest: (requestId: string) => {
+            set((prev) => ({
+                requests: prev.requests.filter((req) => req._id !== requestId)
+            }))
+        },
+
         updateReqCount: (count: number) => {
             set({
                 totalRequests: count

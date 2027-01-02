@@ -19,6 +19,22 @@ export type FriendRequestWithRequesterType = {
     requesterId: string | mongoose.Types.ObjectId,
     recipientIdentifier: string,
     requester: {
+        _id: mongoose.Types.ObjectId | string,
+        username: string,
+        fullName: string,
+        email: string,
+        displayName: string,
+        avatar: {
+            secure_url: string,
+            public_id: string
+        }
+    }
+}
+export type FriendRequestWithRecipientType = {
+    requesterId: string | mongoose.Types.ObjectId,
+    recipientIdentifier: string,
+    recipient: {
+        _id: mongoose.Types.ObjectId | string,
         username: string,
         fullName: string,
         email: string,

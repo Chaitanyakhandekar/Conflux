@@ -2,7 +2,8 @@ import mongoose, { Schema } from "mongoose";
 import {
     INotification,
     INotificationMethods,
-    NotificationModel
+    NotificationModel,
+    NotificationType
 } from "../types/notification.type.ts";
 
 const notificationSchema =
@@ -16,7 +17,8 @@ const notificationSchema =
 
         type: {
             type: String,
-            required: true
+            required: true,
+            enum: NotificationType
         },
 
         actorId: {
@@ -45,6 +47,8 @@ const notificationSchema =
             type: Boolean,
             default: false
         },
+
+        redirectUrl: String,
 
         readAt: {
             type: Date

@@ -1,6 +1,7 @@
 import type { Socket } from "socket.io-client";
 import { socketEvents } from "../../constants/socketEvents";
 import { useFriendshipStore } from "../../store/friendship.store";
+import toast from "react-hot-toast";
 
 
 /**
@@ -21,7 +22,17 @@ const friendshipListner = async (socket: Socket): Promise<void> => {
         console.log('FriendShip Count Incremented');
     })
 
+
+    socket.on(socketEvents.friendship.REQUEST_ACCEPTED, (friendship: any): void => {
+        console.log(`${friendship.recipientId.username} has Accepted your Friend Request ::  `, friendship);
+        toast.success(
+            `${friendship.recipientId.username} Has Accepted Your Friend Request`
+        )
+
+    })
+
 }
+
 
 export {
     friendshipListner

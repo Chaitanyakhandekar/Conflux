@@ -3,7 +3,9 @@ import { ERROR_CODES } from "../constants/error-codes.ts";
 import { Friendship } from "../models/friendship.model.ts";
 import { User } from "../models/user.model.ts";
 import { ApiError } from "../types/error.type";
-import { FriendRequestWithRequesterType, FrindReqType, IFriendship } from "../types/friendship.type.ts";
+import { FriendRequestWithRecipientType, FriendRequestWithRequesterType, FrindReqType, IFriendship } from "../types/friendship.type.ts";
+import { Friends } from "../models/friends.model.ts";
+import { log } from "node:console";
 
 
 /**
@@ -89,7 +91,8 @@ const createFriendRequestService = async (requestData: FrindReqType): Promise<IF
 const getIncomingFriendRequestCountService = async (userId: string): Promise<number> => {
 
     return await Friendship.countDocuments({
-        recipientId: userId
+        recipientId: userId,
+        status: "PENDING"
     });
 }
 
@@ -137,8 +140,102 @@ const getIncomingFriendRequestsService = async (userId: string): Promise<FriendR
     return !requests.length ? [] : requests;
 }
 
+/**
+ * @description Service for accepting friend request
+ * @param requestId 
+ */
+const acceptFriendRequestService = async (requestId: string, recipientId: string): Promise<FriendRequestWithRecipientType | null> => {
+
+    const session = await mongoose.startSession();
+    let request = null
+    let friends
+
+    try {
+
+        await session.withTransaction(async () => {
+
+            request = await Friendship.findOneAndUpdate(          // First Operation of Transaction - Find and Update Request as Accepted
+                {
+                    _id: requestId,
+                    recipientId: recipientId,
+                    status: "PENDING"
+                },
+                {
+                    $set: {
+                        status: "ACCEPTED"
+                    }
+                },
+                {
+                    returnDocument: "after",
+                    session
+                }
+            ).populate({
+                path: "recipientId",
+                select: "username fullName email displayName avatar",
+                options: { session }
+            })
+
+            console.log('Request :: ', request);
+
+
+
+
+            if (!request) {
+
+                throw new ApiError(404, "Request Might Already Resolved.", ERROR_CODES.NOT_FOUND);
+            }
+
+            const [user1, user2] = [                // Normalizing User IDS
+                request?.requesterId.toString(),
+                request?.recipientId?._id.toString()
+            ].sort();
+
+            friends = await Friends.create(       // Second Transaction - Create Friends 
+                [
+                    {
+                        user1,
+                        user2
+                    }
+                ],
+                { session }
+            )
+
+            return request;
+
+        });
+    }
+    finally {
+        await session.endSession()
+    }
+
+    return request;
+}
+
+
+/**
+ * @description Service for rejecting friend request
+ * @param requestId 
+ * @returns Boolean
+ */
+const rejectFriendRequestService = async (requestId: string, recipientId: string): Promise<boolean> => {
+
+    const request = await Friendship.deleteOne({
+        _id: requestId,
+        recipientId,
+        status: "PENDING"
+    })
+
+    return true;
+
+
+
+}
+
+
 export {
     createFriendRequestService,
     getIncomingFriendRequestCountService,
-    getIncomingFriendRequestsService
+    getIncomingFriendRequestsService,
+    acceptFriendRequestService,
+    rejectFriendRequestService
 }

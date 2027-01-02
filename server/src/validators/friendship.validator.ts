@@ -1,4 +1,4 @@
-import mongoose from "mongoose"
+import mongoose, { isValidObjectId } from "mongoose"
 import { FrindReqType } from "../types/friendship.type.ts"
 import { ApiError } from "../types/error.type.ts"
 import { ERROR_CODES } from "../constants/error-codes.ts"
@@ -47,7 +47,29 @@ const getIncomingFriendRequestsValidator = async (userId: string): Promise<IUser
     return !user ? null : user;
 }
 
+const acceptFriendRequestValidator = (requestId: string, recipientId: string): { requestId: string, recipientId: string } => {
+
+    if (!requestId || (requestId && requestId.trim() === "")) {
+        throw new ApiError(400, "Missing Request ID", ERROR_CODES.REQUIRED_FIELDS_MISSING)
+    }
+    if (!isValidObjectId(requestId)) {
+        throw new ApiError(400, "Invalid Request ID", ERROR_CODES.REQUIRED_FIELDS_MISSING)
+    }
+    if (!recipientId || (recipientId && recipientId.trim() === "")) {
+        throw new ApiError(400, "Missing Recipient ID", ERROR_CODES.REQUIRED_FIELDS_MISSING)
+    }
+    if (!isValidObjectId(recipientId)) {
+        throw new ApiError(400, "Invalid Recipient ID", ERROR_CODES.REQUIRED_FIELDS_MISSING)
+    }
+
+    return {
+        requestId,
+        recipientId
+    }
+}
+
 export {
     sendFriendRequestValidator,
-    getIncomingFriendRequestsValidator
+    getIncomingFriendRequestsValidator,
+    acceptFriendRequestValidator
 }

@@ -35,7 +35,7 @@ function App() {
     authMeP()
     getMyCreatedServers()
     getIncomingRequestCount()
-    getIncomingFriendRequests()
+    // getIncomingFriendRequests()
   }, [])
 
   return (

@@ -35,6 +35,7 @@ type FriendshipStoreType = {
     totalRequests: number
 
     setRequests: (requests: FriendRequestWithRequesterType[]) => void
+    removeRequest: (requestId: string) => void
     updateReqCount: (count: number) => void
     increamentReqCount: (count: number) => void
 

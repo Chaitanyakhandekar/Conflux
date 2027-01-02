@@ -5,7 +5,7 @@ import toast from 'react-hot-toast';
 
 function useFriendship() {
 
-    const { updateReqCount, setRequests } = useFriendshipStore()
+    const { updateReqCount, setRequests, removeRequest, increamentReqCount } = useFriendshipStore()
 
     const getIncomingRequestCount = async (): Promise<void> => {
 
@@ -15,10 +15,18 @@ function useFriendship() {
 
     const sendFriendRequest = async (recipientIdentifier: string): Promise<void> => {
         const response = await friendshipApi.sendFriendRequest(recipientIdentifier);
+        console.log("HOOK Friend Respose :: ", response.data.success);
 
-        if (response.success) {
+
+        if (response.data.success) {
             toast.success(
                 "Friend Request Sent."
+            )
+        }
+
+        else if (response.success) {
+            toast.success(
+                response.data.message
             )
         }
 
@@ -31,10 +39,41 @@ function useFriendship() {
         }
     }
 
+    const acceptFriendRequest = async (requestId: string): Promise<void> => {
+        const response = await friendshipApi.acceptFriendRequest(requestId);
+        console.log("HOOK REQ ACCEPT :: ", response);
+
+
+        if (response.success) {
+            removeRequest(requestId)
+
+            toast.success(
+                "You Have Accepted Friend Request."
+            )
+        }
+    }
+
+    const rejectFriendRequest = async (requestId: string): Promise<void> => {
+        const response = await friendshipApi.rejectFriendRequest(requestId);
+        console.log("HOOK REQ REJECT :: ", response);
+
+
+        if (response.success) {
+            removeRequest(requestId)
+            increamentReqCount(-1)
+
+            toast.success(
+                "You Have Rejected Friend Request."
+            )
+        }
+    }
+
     return {
         getIncomingRequestCount,
         sendFriendRequest,
-        getIncomingFriendRequests
+        getIncomingFriendRequests,
+        acceptFriendRequest,
+        rejectFriendRequest
     }
 }
 
