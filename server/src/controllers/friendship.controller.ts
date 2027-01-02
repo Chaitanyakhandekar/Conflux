@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import { asyncHandler } from "../utils/async-handler.ts";
 import { acceptFriendRequestValidator, getIncomingFriendRequestsValidator, sendFriendRequestValidator } from "../validators/friendship.validator.ts";
-import { acceptFriendRequestService, createFriendRequestService, getIncomingFriendRequestCountService, getIncomingFriendRequestsService } from "../services/friendship.service.ts";
+import { acceptFriendRequestService, createFriendRequestService, getIncomingFriendRequestCountService, getIncomingFriendRequestsService, rejectFriendRequestService } from "../services/friendship.service.ts";
 import { ApiResponse } from "../types/error.type.ts";
 import { emitFriendRequest, emitFriendRequestAccepted } from "../socket/emitters/friendship.emitter.ts";
 import { FriendRequestWithRecipientType } from "../types/friendship.type.ts";
@@ -96,9 +96,34 @@ const acceptFriendRequestController = asyncHandler(async (req: Request, res: Res
         )
 })
 
+
+
+/**
+ * @description Reject Friend Request
+ * @method GET
+ * @param {Request} req - Request Id in Body.
+ * @param {Response} res - Express response object.
+ * @returns {Promise<Response>} Rejected Request Response
+ */
+const rejectFriendRequestController = asyncHandler(async (req: Request, res: Response): Promise<any> => {
+
+    const { requestId } = req.body;
+    const data = acceptFriendRequestValidator(requestId, req.user!?._id.toString())
+    const friendship: boolean = await rejectFriendRequestService(data.requestId, data.recipientId)
+
+    return res
+        .status(200)
+        .json(
+            new ApiResponse(200, "Request Rejected", {
+                rejected: friendship
+            })
+        )
+})
+
 export {
     snedFriendRequestToUserController,
     getIncomingFriendRequestCountController,
     getIncomingFriendRequestsController,
-    acceptFriendRequestController
+    acceptFriendRequestController,
+    rejectFriendRequestController
 }

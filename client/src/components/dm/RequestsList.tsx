@@ -6,14 +6,14 @@ import useFriendship from '../../hooks/useFriendship';
 function RequestsList() {
 
     const { requests } = useFriendshipStore();
-    const { acceptFriendRequest } = useFriendship();
+    const { acceptFriendRequest,rejectFriendRequest } = useFriendship();
 
     const handleAcceptRequest = async (requestId: string) => {
         await acceptFriendRequest(requestId)
     }
 
-    const handleRejectRequest = (requestId: string) => {
-
+    const handleRejectRequest = async (requestId: string) => {
+        await rejectFriendRequest(requestId)
     }
 
     return (

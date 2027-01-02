@@ -5,7 +5,7 @@ import toast from 'react-hot-toast';
 
 function useFriendship() {
 
-    const { updateReqCount, setRequests, removeRequest } = useFriendshipStore()
+    const { updateReqCount, setRequests, removeRequest, increamentReqCount } = useFriendshipStore()
 
     const getIncomingRequestCount = async (): Promise<void> => {
 
@@ -53,11 +53,27 @@ function useFriendship() {
         }
     }
 
+    const rejectFriendRequest = async (requestId: string): Promise<void> => {
+        const response = await friendshipApi.rejectFriendRequest(requestId);
+        console.log("HOOK REQ REJECT :: ", response);
+
+
+        if (response.success) {
+            removeRequest(requestId)
+            increamentReqCount(-1)
+
+            toast.success(
+                "You Have Rejected Friend Request."
+            )
+        }
+    }
+
     return {
         getIncomingRequestCount,
         sendFriendRequest,
         getIncomingFriendRequests,
-        acceptFriendRequest
+        acceptFriendRequest,
+        rejectFriendRequest
     }
 }
 

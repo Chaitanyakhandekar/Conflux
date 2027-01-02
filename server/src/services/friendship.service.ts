@@ -215,8 +215,21 @@ const acceptFriendRequestService = async (requestId: string, recipientId: string
 /**
  * @description Service for rejecting friend request
  * @param requestId 
+ * @returns Boolean
  */
-const rejectFriendRequestService = async (requestId: string): Promise<void> => { }
+const rejectFriendRequestService = async (requestId: string, recipientId: string): Promise<boolean> => {
+
+    const request = await Friendship.deleteOne({
+        _id: requestId,
+        recipientId,
+        status: "PENDING"
+    })
+
+    return true;
+
+
+
+}
 
 
 export {
